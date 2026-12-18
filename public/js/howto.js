@@ -6,7 +6,7 @@ const SVG = {
   o: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle pathLength="1" cx="50" cy="50" r="27" transform="rotate(-90 50 50)"/></svg>',
 };
 
-function miniBoard(stage, size = 150) {
+function miniBoard(stage, size = 225) {
   const board = el('div', 'board', stage);
   board.style.setProperty('--bw', `${size}px`);
   board.style.width = `${size}px`;
@@ -62,16 +62,8 @@ function playMoves(stage, moves, { win = null, end = 'Draw', pace = 0.9 } = {}) 
     const last = k > 0 && k <= moves.length ? moves[k - 1][0] : -1;
     const done = k === moves.length + 1;
     b.set(marks.join(''), { fresh: last, win: done ? win : null });
-    if (k < moves.length) {
-      // point at the next square, tap it when the step ends
-      ptr.to(b.cells[moves[k][0]]);
-      cap.set(`${moves[k][1].toUpperCase()} to move`);
-    } else {
-      ptr.hide();
-    }
-    if (k > 0 && k <= moves.length) ptr.to(b.cells[moves[k - 1][0]], { press: true });
-    if (done) cap.set(end);
-  });
+    cap.set(done ? end : k < moves.length ? `${moves[k][1].toUpperCase()} to move` : '');
+  }, { ptr, tap: k => (k > 0 && k <= moves.length ? b.cells[moves[k - 1][0]] : null) });
 }
 
 export const pages = [
