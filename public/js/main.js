@@ -1,3 +1,5 @@
+import { pages as howtoPages } from './howto.js';
+import { createTutorial } from './tutorial.js';
 import { aiMove, emptyBoard, isFull, LEVELS, O, play, SIZE, winAt, X } from './tictactoe.js';
 
 const $ = s => document.querySelector(s);
@@ -734,3 +736,7 @@ if (roomParam.length === 4) {
 } else {
   render();
 }
+
+// ── How to play ──
+const tutorial = createTutorial({ pages: howtoPages, button: $('#helpBtn') });
+$('#howtoBtn').addEventListener('click', () => tutorial.open());

@@ -12,6 +12,7 @@ A small Node server (no npm dependencies) serves `public/` and runs online match
 - Who starts alternates between games. Marks draw themselves in, the winning line is struck through.
 - Keyboard: arrow keys move between squares, `Enter` / `Space` places, `1`–`9` place straight into a square (reading order).
 - Offline games auto-save to `localStorage`; light/dark theme.
+- **Animated how-to-play guide**: the `?` button (or `?` key) walks through the rules on little animated boards.
 
 ## Run
 
@@ -40,6 +41,7 @@ npm test                       # logic, AI and room tests (node --test, no deps)
 | --- | --- |
 | `public/js/tictactoe.js` | Pure game logic: placing marks, win detection, computer opponent (shared with the server) |
 | `public/js/main.js` | Menu, board rendering, vs-computer, local and online game flow |
+| `public/js/tutorial.js`, `public/js/howto.js` | Animated how-to-play guide (shared modal + this game's scripted pages) |
 | `server/rooms.js` | Online room state and validation |
 | `server/server.js` | Static file server, WebSocket message handling, room cleanup |
 | `server/ws.js` | Minimal WebSocket implementation |
